@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wenjie — AI Automation, Python Data &amp; Full-Stack Builder</title>
+  <meta name="description" content="Independent builder shipping production Python data &amp; RPA pipelines, n8n/Dify AI agent workflows, automated AI short-video systems, and sub-second web interfaces." />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-subtle: #f4f4f5;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --text: #18181b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --ink: #09090b;
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 250, 250, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff !important;
+      font-size: 13px;
+      font-weight: 500;
+      transition: opacity 0.15s ease;
+    }
+    .nav-cta:hover { opacity: 0.88; }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+    .status-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4.5vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      max-width: 760px;
+    }
+    .hero-sub {
+      margin: 0 0 26px;
+      max-width: 660px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #27272a; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+      border-color: #a1a1aa;
+    }
+
+    /* Proof Strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .metric-val {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .metric-label {
+      margin-top: 3px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .section-note {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Project Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-family: var(--mono);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .tag-live {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 16.5px;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .card-links {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Stack Pills */
+    .stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-family: var(--mono);
+    }
+
+    /* Pricing Packages */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .pkg {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pkg-price {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .pkg-meta {
+      font-size: 12.5px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .pkg h3 {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+    .pkg p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Contact Box */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .contact-box h2 { margin-bottom: 6px; }
+    .contact-box p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 520px;
+    }
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer {
+      padding: 26px 0 44px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ink);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 50;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { padding: 38px 0 30px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Wenjie &middot; Builder</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#work">Live Work</a>
+        <a href="#stack">Stack</a>
+        <a href="#packages">Pricing</a>
+        <a class="nav-cta" href="mailto:2872448278@qq.com?subject=Project%20Inquiry">Email Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="status-pill">Available for Remote Contract &amp; Fixed-Scope Builds (UTC+8)</div>
+      <h1>I build production AI workflows, Python data pipelines, and fast web interfaces.</h1>
+      <p class="hero-sub">
+        Hands-on independent engineer focused on systems that actually survive daily use: n8n / Dify AI agents with hard error guards, Python scrapers &amp; profit reconciliation engines, automated AI vertical video pipelines, and clean React / Next.js UIs.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:2872448278@qq.com?subject=Project%20Inquiry">Send a Project Brief</a>
+        <button class="btn btn-secondary" type="button" id="copyEmailBtn">Copy Email: 2872448278@qq.com</button>
+        <a class="btn btn-secondary" href="https://github.com/zhuangwenjie498" target="_blank" rel="noopener">GitHub</a>
+      </div>
+
+      <div class="metrics" aria-label="Selected production numbers">
+        <div class="metric">
+          <div class="metric-val">0.56s / 0.20s</div>
+          <div class="metric-label">Cold / warm load on internal web workbench</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">48&ndash;72h</div>
+          <div class="metric-label">Typical turnaround for a clean n8n / Python build</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">Hard Guards</div>
+          <div class="metric-label">Timeouts, lockfiles &amp; deterministic write gates</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">Async Ready</div>
+          <div class="metric-label">Clear written scope, demos &amp; milestone delivery</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="section-head">
+        <h2>Selected Work &amp; Live Demos</h2>
+        <span class="section-note">Clickable builds and real production pipelines</span>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-top">
+            <span class="tag tag-live">LIVE DEMO</span>
+            <span class="tag">Frontend &amp; AI UI</span>
+          </div>
+          <h3>Interactive Play Studio</h3>
+          <p>
+            A pure web interactive UI studio built to prove high-craft AI interface generation without broken layouts or full-page rewrites on every edit.
+          </p>
+          <ul>
+            <li>3 distinct visual worlds &amp; 6 switchable themes with clean typography and hierarchy</li>
+            <li>Single-slot localized patching with full undo/redo history (edits stay isolated)</li>
+            <li>Strict 390&times;844 mobile viewport responsiveness verified on real browsers</li>
+          </ul>
+          <div class="card-links">
+            <a class="chip-link" href="https://zhuangwenjie498.github.io/interactive-play-studio/" target="_blank" rel="noopener">Open Live Demo &rarr;</a>
+            <a class="chip-link" href="https://github.com/zhuangwenjie498/interactive-play-studio" target="_blank" rel="noopener">Source Repo</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag tag-live">LIVE CHANNEL</span>
+            <span class="tag">AI Video Pipeline</span>
+          </div>
+          <h3>Quiet Ledger &mdash; Automated Vertical Video Pipeline</h3>
+          <p>
+            End-to-end automated production line for 9:16 documentary / business-mystery shorts published across YouTube Shorts and TikTok.
+          </p>
+          <ul>
+            <li>Automated script &rarr; storyboard &rarr; visual generation &rarr; voiceover &rarr; word-level subtitle burn-in</li>
+            <li>Hard keyframe contact-sheet &amp; quality gates to catch broken faces/hands before export</li>
+            <li>Scheduled daily rendering and multi-platform publishing workflow</li>
+          </ul>
+          <div class="card-links">
+            <a class="chip-link" href="https://youtube.com/shorts/i7nF7LqSBow" target="_blank" rel="noopener">YouTube Short &rarr;</a>
+            <a class="chip-link" href="https://www.tiktok.com/@quietledger.files/video/7724601123830615327" target="_blank" rel="noopener">TikTok Video &rarr;</a>
+            <a class="chip-link" href="https://www.tiktok.com/@quietledger.files" target="_blank" rel="noopener">Channel Feed</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">PRODUCTION SYSTEM</span>
+            <span class="tag">Python &amp; Data</span>
+          </div>
+          <h3>Multi-Store E-Commerce Full-Cost Profit Engine</h3>
+          <p>
+            Automated daily ingestion and reconciliation system replacing error-prone spreadsheets across a multi-store retail operation.
+          </p>
+          <ul>
+            <li>Exact net-profit accounting: pre/post-shipment refunds, platform fees, shipping insurance, overhead &amp; taxes</li>
+            <li>Automated anomaly detection flagging bleeding SKUs and inventory mismatches before cash leaks</li>
+            <li>Generates clean executive spreadsheets and interactive web snapshots on a fixed schedule</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">PRODUCTION SYSTEM</span>
+            <span class="tag">RPA &amp; Hardening</span>
+          </div>
+          <h3>Browser RPA, n8n/Agent Workflows &amp; Hardened Ops</h3>
+          <p>
+            Deterministic safety architecture wrapped around AI agents, browser automation, and scheduled background jobs.
+          </p>
+          <ul>
+            <li>Code-level write guards (whitelists, max-delta caps, pre-write validation) so agents never corrupt live data</li>
+            <li>Process-group timeout enforcement, file-lock deduplication, and structured JSONL run ledgers</li>
+            <li>Self-hosted workbench tuned to 0.56s cold / 0.20s warm loads via hash bundling, ETag 304 &amp; merged SSE</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="section-head">
+        <h2>Core Tooling</h2>
+        <span class="section-note">What I actually ship with every day</span>
+      </div>
+      <div class="stack-row">
+        <span class="pill">Python</span>
+        <span class="pill">TypeScript / Node.js</span>
+        <span class="pill">React / Next.js</span>
+        <span class="pill">Tailwind CSS</span>
+        <span class="pill">n8n / Dify / Make</span>
+        <span class="pill">OpenAI / Claude / Gemini APIs</span>
+        <span class="pill">Playwright / Browser RPA</span>
+        <span class="pill">Web Scraping &amp; ETL</span>
+        <span class="pill">PostgreSQL / SQLite</span>
+        <span class="pill">FFmpeg &amp; AI Video Pipelines</span>
+        <span class="pill">Docker / Linux / launchd</span>
+      </div>
+    </section>
+
+    <section id="packages">
+      <div class="section-head">
+        <h2>Transparent Starting Rates</h2>
+        <span class="section-note">Fixed milestones agreed in writing before kickoff</span>
+      </div>
+      <div class="grid-3">
+        <div class="pkg">
+          <div class="pkg-price">$250&ndash;$800</div>
+          <div class="pkg-meta">48&ndash;72h turnaround &middot; White-label friendly</div>
+          <h3>n8n / Python Automation Build</h3>
+          <p>Lead capture, AI qualification, CRM/calendar sync, web scrapers, or scheduled data pipelines with proper retries, deduping, and error logging.</p>
+        </div>
+        <div class="pkg">
+          <div class="pkg-price">$800&ndash;$2,500</div>
+          <div class="pkg-meta">Milestone delivery &middot; Or $40/hr</div>
+          <h3>Frontend / Internal Dashboard</h3>
+          <p>Fast, responsive React / Next.js interfaces, interactive AI tools, multi-locale UI fixes, or clean operational dashboards verified on mobile &amp; desktop.</p>
+        </div>
+        <div class="pkg">
+          <div class="pkg-price">$180 / video</div>
+          <div class="pkg-meta">5-video pilot batch: $750</div>
+          <h3>AI Short-Video Pipeline / Batch</h3>
+          <p>9:16 vertical videos for TikTok, Reels &amp; Shorts with recurring character consistency, tight hooks, clean subtitles, and strict anti-artifact QC.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-box">
+        <div>
+          <h2>Have a concrete brief or bottleneck?</h2>
+          <p>Send the problem, your current tools, and target timeline. I reply quickly with a straight architecture note, honest scope, and a flat quote &mdash; no agency fluff.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:2872448278@qq.com?subject=Project%20Inquiry">2872448278@qq.com</a>
+          <button class="btn btn-secondary" type="button" id="copyEmailBtn2">Copy Email</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>Wenjie &middot; Independent Automation &amp; Full-Stack Builder (UTC+8)</span>
+    <span>No trackers &middot; Static &amp; fast</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Email copied: 2872448278@qq.com</div>
+
+  <script>
+    (function () {
+      var email = "2872448278@qq.com";
+      var toast = document.getElementById("toast");
+      var timer;
+      function copyEmail() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(showToast, fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      }
+      function fallbackCopy() {
+        var ta = document.createElement("textarea");
+        ta.value = email;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast();
+      }
+      function showToast() {
+        toast.classList.add("show");
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+      }
+      document.getElementById("copyEmailBtn").addEventListener("click", copyEmail);
+      document.getElementById("copyEmailBtn2").addEventListener("click", copyEmail);
+    })();
+  </script>
+</body>
+</html>
