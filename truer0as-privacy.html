@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — TrueROAS Chrome Extension</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      max-width: 760px;
+      margin: 48px auto;
+      padding: 0 20px;
+      line-height: 1.65;
+      color: #0f172a;
+      background: #f8fafc;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e2e8f0; background: #0b0f17; }
+      .card { background: #121826; border-color: #243047; }
+      h1, h2 { color: #f8fafc; }
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 32px 36px;
+    }
+    h1 { margin-top: 0; font-size: 28px; letter-spacing: -0.02em; }
+    h2 { margin-top: 28px; font-size: 18px; }
+    .meta { color: #64748b; font-size: 14px; margin-bottom: 24px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(59, 130, 246, 0.12);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Privacy Policy — TrueROAS</h1>
+    <div class="meta">Effective Date: December 30, 2026 · Extension: TrueROAS — E-Commerce True Profit &amp; Break-Even ROAS Calculator</div>
+
+    <p>
+      TrueROAS is designed with a local-first architecture. We do not collect, sell, rent, or transmit your store financials,
+      SKU cost structures, browsing history, or personal data to any analytics or third-party tracking servers.
+    </p>
+
+    <h2>1. Data Stored Locally on Your Device</h2>
+    <p>
+      All SKU entries, pricing inputs, theme preferences, and license activation status are stored strictly inside your
+      browser using Chrome's built-in <code>chrome.storage.local</code> API. This data never leaves your browser unless you
+      explicitly click <strong>Export CSV</strong> to download a file to your computer.
+    </p>
+
+    <h2>2. Gumroad License Key Verification (Pro Users Only)</h2>
+    <p>
+      If you voluntarily purchase a TrueROAS Pro license and click <strong>Verify</strong>, the extension sends only your
+      entered license key and the TrueROAS product identifier over HTTPS directly to Gumroad's official verification endpoint
+      (<code>https://api.gumroad.com/v2/licenses/verify</code>) to validate your purchase. No SKU data, financial numbers,
+      or browsing activity is ever included in this request.
+    </p>
+
+    <h2>3. Permissions Explained</h2>
+    <ul>
+      <li><code>storage</code>: Saves your SKU library, calculator draft, theme setting, and Pro license status locally.</li>
+      <li><code>activeTab</code>: Reserved strictly for user-initiated popup interactions without reading background tabs or browsing history.</li>
+      <li><code>https://api.gumroad.com/*</code>: Used exclusively to verify Pro license keys when you click "Verify".</li>
+    </ul>
+
+    <h2>4. Third-Party Analytics &amp; Tracking</h2>
+    <p>
+      TrueROAS contains zero tracking scripts, zero cookies, zero remote telemetry, and zero third-party advertising SDKs.
+    </p>
+
+    <h2>5. Data Deletion</h2>
+    <p>
+      You can delete individual saved SKUs inside the extension at any time, or remove all locally stored data instantly by
+      uninstalling the TrueROAS extension from Chrome.
+    </p>
+
+    <h2>6. Contact</h2>
+    <p>
+      For privacy questions or Pro license support, please contact: <strong>zhuangwenjie498@gmail.com</strong>.
+    </p>
+  </main>
+</body>
+</html>
